@@ -27,7 +27,7 @@ page at **exactly 1920×1080** and renders it frame by frame for the scene's dur
 |---|---|---|
 | `01_intro.html` | 21 s | Title "Verdict". Subtitle "From hypothesis to shipped winner, with a human in the loop." Three questions appear one by one: "Is the result real?", "Who signs off?", "Who deletes the losing code?". Small chips: `Track 1 · Test Something Real`, `Track 2 · AI Agents`, `Track 4 · Agent Skills`. |
 | `02_skill.html` | 24 s | "One Agent Skill, built on the Flagsmith CLI". An 8-step horizontal pipeline that lights up left to right: Preflight → Plan → Create → Instrument → **Gate 1: Start** → Status loop → **Gate 2: Ship** → Cleanup + PR. Mark the gates with a lock icon in a contrasting style. Side stat: "1 line of JSON per command · ≈2.1k tokens per full run". |
-| `03_app.html` | 19 s | "The experiment: 6 fields vs 3 fields". Side by side: `../assets/app_six.png` labelled **control: 6 fields** and `../assets/app_three.png` labelled **three_field: 3 fields** (both are tall portrait screenshots; fit them to height, rounded corners, soft shadow). Below them: "Exposure: getExperimentFlag()  ·  Conversion: trackEvent('signup_completed')". |
+| `03_app.html` | 19 s | "The experiment: 6 fields vs 3 fields". Side by side: `../assets/app_six.png` labelled **control: 6 fields** and `../assets/app_three.png` labelled **three_field: 3 fields** (both are re-captured from your redesigned page at 1280 px wide, so roughly 16:10 landscape at 2× resolution; fit each to half the width, rounded corners, soft shadow). Below them: "Exposure: getExperimentFlag()  ·  Conversion: trackEvent('signup_completed')". |
 | `04_dashboard.html` | 18 s | Screenshot `../assets/fs_analysis.jpg` (1563×784, the Flagsmith results page) on the right ~65%, slow zoom. On the left, three big stat cards counting up: **20.4% vs 11.8%** conversion, **> 99%** chance to win, **+73.4%** lift (95% CI +33% to +114%). Caption: "1,606 simulated visitors · real HTTP through the app". |
 | `05_status.html` | 21 s | Terminal scene (see below) with `../assets/t_status.txt`. Next to it, a 4-row checklist that ticks in sequence: "SRM split healthy (p = 0.32)", "≥ 100 per arm", "Chance to win ≥ 95%", "CI lower bound > 0". Ends with a big badge `SHIP_VARIANT → three_field`. |
 | `06_gates.html` | 19 s | Terminal scene with `../assets/t_gate.txt` (two refused commands, render the `"ok":false` lines in red). Caption cards: "Wrong approval id → refused before any API call" and "Shipping the loser → refused by code · override is logged". |
@@ -72,6 +72,9 @@ Redesign only the HTML that `page(variant)` and `done()` return. Keep the contra
   with a short value-prop column on wide screens (deploy in 60 s, free tier, SOC 2), and the form card
   on the right. It should look like a real, polished SaaS signup page.
 - Don't change any server logic, imports, or the Flagsmith calls.
+
+## After you finish
+The screenshots in `video/assets/app_*.png` are regenerated from your new `page()` with `python video/capture_app.py`. Don't edit those PNGs by hand.
 
 ## Done when
 - `python -m http.server` from the repo root serves `video/scenes/01_intro.html` … `10_outro.html`,
