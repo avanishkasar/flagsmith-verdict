@@ -1,0 +1,42 @@
+[
+ {
+  "id": "01_intro",
+  "text": "Coding agents can already flip a feature flag. The hard part of an A B test is the decision. Is the result real? Who signs off? And who deletes the losing code afterwards? This is Verdict. It's an agent skill that takes a coding agent through a whole Flagsmith experiment, from hypothesis to shipped winner, with a human in the loop at every step that matters."
+ },
+ {
+  "id": "02_skill",
+  "text": "The skill follows the open Agent Skills spec. It's built entirely on the Flagsmith command line tool, so it inherits the same login, keys, and C I credentials your team already uses. The workflow has eight steps: a setup check, a plan, create, instrument, a first approval gate, a status loop, a second approval gate, and finally cleanup with a pull request. Every command prints exactly one line of J SON, so the whole job costs the agent about two thousand tokens."
+ },
+ {
+  "id": "03_app",
+  "text": "Here's the real experiment. The hypothesis is that cutting the signup form from six fields down to three will raise signups, because every extra field adds friction before the user has seen any value. One multivariate flag serves both versions. The Node S D K records an exposure with get experiment flag, and a conversion with track event when the form is submitted."
+ },
+ {
+  "id": "04_dashboard",
+  "text": "We sent sixteen hundred simulated visitors through the app, using real H T T P requests, so every event went through the production S D K path. Flagsmith's Bayesian engine did the math. The three field form converts at twenty point four percent, against eleven point eight percent for control. That's more than a ninety nine percent chance to win, with a lift of seventy three percent."
+ },
+ {
+  "id": "05_status",
+  "text": "The agent reads all of that with a single command. Status refreshes the results and applies a written decision rule. First, a sample ratio mismatch check, because a broken traffic split makes every other number meaningless. Then a minimum sample size. And then a chance to win of at least ninety five percent, with the lower end of the credible interval above zero. Here, every check passes, so the verdict is clear. Ship the three field version."
+ },
+ {
+  "id": "06_gates",
+  "text": "But the agent never ships on its own. Starting and shipping both require the exact experiment I D that a human approved. A wrong I D is refused, before a single call reaches Flagsmith. And if the agent tries to ship something the verdict doesn't support, like keeping the losing control, the code itself refuses. A human can override that, but the reason gets written to the audit ledger."
+ },
+ {
+  "id": "07_ship",
+  "text": "Once I said yes, the agent shipped. It uses the experiment's own complete endpoint, which ends the test and rolls the winner out to everyone through the same flag. Before every write, it snapshots the flag, so a single rollback command restores the exact state from before the experiment, and a kill switch turns the feature off in one step."
+ },
+ {
+  "id": "08_pr",
+  "text": "Then it pays off the flag debt straight away. The cleanup command finds every code reference. The agent deletes the losing branch and the flag check, and opens a pull request whose body holds the evidence, the full audit trail, and the undo command."
+ },
+ {
+  "id": "09_tests",
+  "text": "It's all tested. Fifteen offline tests run against a fake Flagsmith command line tool, covering the decision engine and every safety gate, on Linux and Windows in C I. The whole run was verified live on Flagsmith Cloud."
+ },
+ {
+  "id": "10_outro",
+  "text": "From hypothesis, to shipped winner, to dead code removed. With a human in the loop, and an undo button for every change. That's Verdict."
+ }
+]

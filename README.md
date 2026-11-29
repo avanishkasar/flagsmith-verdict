@@ -15,6 +15,8 @@ Built for **Toggle Wars** (WeMakeDevs × Flagsmith). Entered in:
 | Engine | [`scripts/fsx.py`](skills/flagsmith-experiment-to-rollout/scripts/fsx.py): stdlib Python, the CLI is its only transport |
 | Real experiment | [`demo-app/`](demo-app): signup form, **3 fields vs 6 fields**, tracked by `signup_completed` |
 | Results | [`docs/RESULTS.md`](docs/RESULTS.md) · audit trail [`docs/ledger.sample.jsonl`](docs/ledger.sample.jsonl) |
+| Cleanup PR the skill opened | [#2: ship `three_field`, remove the flag](https://github.com/avanishkasar/flagsmith-verdict/pull/2) |
+| Demo video | [`video/`](video): scenes, narration script, frame-exact renderer (`build.py`) |
 
 ## The problem
 

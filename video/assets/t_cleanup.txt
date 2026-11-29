@@ -1,0 +1,2 @@
+$ fsx cleanup
+{"ok":true,"feature":"signup_form_length","keep":"three_field","delete_branches":["control"],"refs":{"demo-app/server.mjs":[2,11]},"test_refs":{"tests/test_fsx.py":[76,78,82,106]},"also":["trackEvent('signup_completed') stays only if another test uses it"],"next":"edit refs, git commit, then: fsx report > pr.md && gh pr create -F pr.md"}

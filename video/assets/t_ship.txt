@@ -1,0 +1,4 @@
+$ fsx ship --decision variant --variant three_field --confirm 2367
+{"ok":true,"status":"completed","serving":"three_field","rollback":"fsx rollback --confirm signup_form_length"}
+$ flagsmith flag get signup_form_length --jq '{enabled,value,variants:[.variants[]|{key,weight}]}'
+{"enabled":true,"value":"control","variants":[{"key":"three_field","weight":100}]}

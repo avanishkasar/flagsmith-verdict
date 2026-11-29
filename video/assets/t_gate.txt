@@ -1,0 +1,4 @@
+$ fsx start --confirm 1
+{"ok":false,"error":"approval mismatch for start","need":"2367","got":"1","hint":"Show the human the plan, get an explicit yes, then pass --confirm <id>."}
+$ fsx ship --decision control --confirm 2367
+{"ok":false,"error":"ship does not match the latest verdict","verdict":"SHIP_VARIANT","allowed":"three_field","asked":"control","hint":"run `fsx status --refresh`; only ship SHIP_* verdicts, or pass --override \"<reason the human gave>\" (logged to the ledger)"}

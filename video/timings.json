@@ -1,0 +1,62 @@
+[
+ {
+  "id": "01_intro",
+  "voice": 22.08,
+  "lead": 0.6,
+  "scene": 23.68
+ },
+ {
+  "id": "02_skill",
+  "voice": 31.91,
+  "lead": 0.6,
+  "scene": 33.51
+ },
+ {
+  "id": "03_app",
+  "voice": 23.34,
+  "lead": 0.6,
+  "scene": 24.94
+ },
+ {
+  "id": "04_dashboard",
+  "voice": 23.45,
+  "lead": 0.6,
+  "scene": 25.05
+ },
+ {
+  "id": "05_status",
+  "voice": 25.9,
+  "lead": 0.6,
+  "scene": 27.5
+ },
+ {
+  "id": "06_gates",
+  "voice": 23.62,
+  "lead": 0.6,
+  "scene": 25.22
+ },
+ {
+  "id": "07_ship",
+  "voice": 20.67,
+  "lead": 0.6,
+  "scene": 22.27
+ },
+ {
+  "id": "08_pr",
+  "voice": 15.44,
+  "lead": 0.6,
+  "scene": 17.04
+ },
+ {
+  "id": "09_tests",
+  "voice": 15.04,
+  "lead": 0.6,
+  "scene": 16.64
+ },
+ {
+  "id": "10_outro",
+  "voice": 8.11,
+  "lead": 0.6,
+  "scene": 11.21
+ }
+]

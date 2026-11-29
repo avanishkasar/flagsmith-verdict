@@ -5,3 +5,4 @@ node_modules/
 .bin/
 __pycache__/
 SUBMISSION_DRAFT.md
+video/.build/
