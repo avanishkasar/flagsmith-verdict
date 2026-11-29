@@ -60,7 +60,7 @@ that records every call. They cover the decision engine (SRM, sample size, CI-cr
 ship-control) and every safety gate: a wrong `--confirm` makes **zero** Flagsmith calls, shipping
 the loser is refused, an override is logged, production is refused, and keyless variants are
 rejected. The tests also check SKILL.md against the Agent Skills spec. CI runs them on Ubuntu and
-Windows with Python 3.9 and 3.13.
+Windows with Python 3.10 and 3.13.
 
 ## Setup
 
