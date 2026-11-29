@@ -1,6 +1,5 @@
-// Verdict demo app: a signup page whose form length is decided by a Flagsmith experiment.
-// One flag (`signup_form_length`), two versions (control = 6 fields, three_field = 3 fields),
-// one metric (`signup_completed`). Exposures come from getExperimentFlag; conversions from trackEvent.
+// Verdict demo app: signup page. Experiment #2367 (`signup_form_length`) shipped the 3-field
+// form, so the flag check and the 6-field branch are gone. `signup_completed` is still tracked.
 import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
 import { readFileSync, existsSync } from "node:fs";
@@ -8,7 +7,6 @@ import { Flagsmith, DefaultFlag } from "@flagsmith/nodejs";
 
 loadDotEnv();
 const PORT = Number(process.env.PORT ?? 3000);
-const FEATURE = process.env.FEATURE ?? "signup_form_length";
 const EVENT = process.env.CONVERSION_EVENT ?? "signup_completed";
 const ENV_KEY = process.env.FLAGSMITH_SERVER_KEY ?? process.env.FLAGSMITH_ENVIRONMENT_KEY;
 if (!ENV_KEY) {
@@ -25,34 +23,12 @@ const flagsmith = new Flagsmith({
   defaultFlagHandler: () => new DefaultFlag("control", true),
 });
 
-/** @type {Record<string, {label:string,name:string,type:string}[]>} */
-const FORMS = {
-  control: [
-    { label: "Full name", name: "name", type: "text" },
-    { label: "Work email", name: "email", type: "email" },
-    { label: "Password", name: "password", type: "password" },
-    { label: "Company", name: "company", type: "text" },
-    { label: "Job title", name: "title", type: "text" },
-    { label: "Phone", name: "phone", type: "tel" },
-  ],
-  three_field: [
-    { label: "Full name", name: "name", type: "text" },
-    { label: "Work email", name: "email", type: "email" },
-    { label: "Password", name: "password", type: "password" },
-  ],
-};
-
-/** Resolve the version for a visitor. Records the exposure only when enrolled. */
-async function variantFor(uid) {
-  try {
-    const flag = await flagsmith.getExperimentFlag(FEATURE, uid);
-    const v = String(flag?.value ?? "control");
-    return FORMS[v] ? v : "control";
-  } catch (err) {
-    console.warn(`[flagsmith] evaluation failed, serving control: ${err.message}`);
-    return "control";
-  }
-}
+/** Winner of experiment #2367: three fields, +73% signups (95% CI +33% to +114%). */
+const FIELDS = [
+  { label: "Full name", name: "name", type: "text" },
+  { label: "Work email", name: "email", type: "email" },
+  { label: "Password", name: "password", type: "password" },
+];
 
 const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", `http://${req.headers.host}`);
@@ -61,9 +37,7 @@ const server = createServer(async (req, res) => {
 
   try {
     if (req.method === "GET" && url.pathname === "/") {
-      const variant = await variantFor(uid);
-      res.setHeader("X-Variant", variant);
-      return send(res, 200, page(variant), "text/html");
+      return send(res, 200, page(), "text/html");
     }
     if (req.method === "POST" && url.pathname === "/signup") {
       await readBody(req, 64 * 1024);
@@ -78,7 +52,7 @@ const server = createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => console.log(`verdict demo on http://localhost:${PORT} (flag: ${FEATURE})`));
+server.listen(PORT, () => console.log(`verdict demo on http://localhost:${PORT}`));
 
 async function shutdown() {
   server.close();
@@ -90,8 +64,8 @@ process.on("SIGTERM", shutdown);
 
 // ---------------------------------------------------------------------------- helpers
 
-function page(variant) {
-  const fields = FORMS[variant]
+function page() {
+  const fields = FIELDS
     .map((f) => `<label class="block"><span class="text-sm text-zinc-400">${f.label}</span>
       <input required name="${f.name}" type="${f.type}" class="mt-1 w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-zinc-100 outline-none focus:border-emerald-500"/></label>`)
     .join("");
@@ -105,7 +79,7 @@ function page(variant) {
 <p class="mt-1 text-sm text-zinc-400">No credit card. Deploy in 60 seconds.</p>
 <form method="post" action="/signup" class="mt-6 space-y-4">${fields}
 <button class="w-full rounded-lg bg-emerald-500 py-2.5 font-medium text-zinc-950 hover:bg-emerald-400">Create account</button></form>
-<p class="mt-6 text-center text-[11px] text-zinc-600">variant: <code>${variant}</code></p></main></body></html>`;
+</main></body></html>`;
 }
 
 function done() {

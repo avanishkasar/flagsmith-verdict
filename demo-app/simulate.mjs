@@ -29,7 +29,7 @@ async function visit() {
   const r = await fetch(`${BASE}/`, { headers, signal: AbortSignal.timeout(10_000) });
   if (!r.ok) throw new Error(`GET / -> ${r.status}`);
   await r.arrayBuffer();
-  const variant = r.headers.get("x-variant") ?? "control";
+  const variant = r.headers.get("x-variant") ?? "three_field"; // flag removed: everyone gets 3 fields
   const s = (stats[variant] ??= { visits: 0, signups: 0 });
   s.visits++;
   const p = INTENT * KEEP_PER_FIELD ** (FIELDS[variant] ?? 6);
