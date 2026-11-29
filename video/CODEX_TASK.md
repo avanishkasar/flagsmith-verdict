@@ -47,6 +47,21 @@ Export a function `renderTerminal(el, text, opts)` that renders a macOS-style da
 - Long output must fit: auto-shrink the font (minimum 18 px) so the whole terminal fits its box.
 - Total typing for one file must finish within 8 seconds.
 
+### Quality bar (this is what makes it better than a slide deck)
+- **Motion design, not slides.** Use one consistent easing (`cubic-bezier(.2,.8,.2,1)`), staggered reveals
+  (60–120 ms), and real transitions between states: steps lighting up, numbers counting up, checks drawing in
+  (SVG stroke-dashoffset).
+- **Data viz drawn live.** In `04_dashboard`, also draw the credible-interval chart yourself as an SVG
+  (control at 0%, three_field interval bar from +33% to +114% with the point at +73.4%), animating the bar out
+  from 0. In `05_status`, the four checks tick in sync with the matching JSON keys highlighting in the
+  terminal (`srm_p`, `n`, `p_win`, `lift`).
+- **Gates feel like gates.** In `02_skill` and `06_gates`, gates are lock icons that shake and flash red on
+  a refusal, then show a green unlock when approved (`07_ship` starts with the unlock).
+- **Depth and polish.** Subtle noise or grid texture, glass cards (`backdrop-filter`), a soft emerald glow
+  behind the winning numbers, 1px borders at `rgba(255,255,255,.08)`, 20–24 px radii, real drop shadows on screenshots.
+- **Readable at 720p.** Nothing under 22 px. Highlight terminal JSON keys that matter; dim the rest to 55% opacity.
+- **Continuity.** The same title position, footer and progress indicator on every scene, so cuts feel like one film.
+
 ## 2. Signup page redesign: `demo-app/server.mjs`
 
 Redesign only the HTML that `page(variant)` and `done()` return. Keep the contract **exactly**:
