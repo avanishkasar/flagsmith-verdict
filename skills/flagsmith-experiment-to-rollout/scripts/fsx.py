@@ -549,8 +549,14 @@ def cmd_report(_: argparse.Namespace) -> None:
     """Markdown PR body: decision, evidence, audit trail, undo. Printed raw, not JSON."""
     st = State.load()
     v = st.last_verdict
-    rows = "\n".join(f"| `{k}` | {v.get('n', {}).get(k, '-')} | "
-                     f"{v.get('rate', {}).get(k, '-')} |" for k in [CONTROL, *st.variants])
+    def pct(x: Any) -> str:
+        return f"{x * 100:.1f}%" if isinstance(x, (int, float)) else "-"
+
+    def prob(x: Any) -> str:
+        return f"{x * 100:.2f}%" if isinstance(x, (int, float)) else "-"
+
+    rows = "\n".join(f"| `{k}` | {v.get('n', {}).get(k, '-')} | {pct(v.get('rate', {}).get(k))} |"
+                     for k in [CONTROL, *st.variants])
     trail = "\n".join(_ledger_lines()[-8:])
     sys.stdout.write(f"""## Ship `{v.get('ship', '?')}` for `{st.feature}`
 
@@ -560,7 +566,7 @@ Experiment #{st.experiment_id} ran on Flagsmith, and the decision rule returned 
 |---|---|---|
 {rows}
 
-- Chance to win: **{v.get('p_win', '-')}** · Lift (95% CI): **{v.get('lift', '-')}** · SRM p: {v.get('srm_p', '-')}
+- Chance to win: **{prob(v.get('p_win'))}** · Lift (95% CI): **{v.get('lift', '-')}** · SRM p: {v.get('srm_p', '-')}
 - Results as of {v.get('as_of', '-')}
 
 This PR removes the losing code path and the flag check. Archive the flag after this is deployed:

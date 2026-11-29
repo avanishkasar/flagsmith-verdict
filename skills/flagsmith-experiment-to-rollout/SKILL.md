@@ -13,7 +13,7 @@ allowed-tools: Bash(flagsmith:*) Bash(python3:*) Bash(git:*) Bash(gh:*) Read Edi
 
 One job: **turn "I think version B is better" into a shipped, measured, reversible decision.**
 
-`scripts/fsx.py` (call it `fsx` below; run as `python3 <skill>/scripts/fsx.py`) wraps the
+`scripts/fsx.py` (call it `fsx` below; run as `python3 <skill>/scripts/fsx.py`, or `py`/`python` on Windows) wraps the
 Flagsmith CLI. Every fsx command prints **one line of JSON**. Read only that line. Don't
 re-fetch what it already told you.
 

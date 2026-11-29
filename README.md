@@ -53,7 +53,7 @@ reading Flagsmith's open-source API (`api/experimentation/views.py`). They aren'
 
 Every `fsx` command prints **one line of JSON**. CLI reads use `--json --jq`. API reference
 material sits in `references/` and is loaded only when needed (progressive disclosure).
-SKILL.md is ~1.7k tokens, and the five fsx outputs of a full run add ~220 more (**≈1.9k tokens for the whole job**). Details in [docs/RESULTS.md](docs/RESULTS.md).
+SKILL.md is ~1.8k tokens, and the six fsx outputs of a full run (preflight → cleanup) add ~310 more (**≈2.1k tokens for the whole job**). Details in [docs/RESULTS.md](docs/RESULTS.md).
 
 ## Tests
 

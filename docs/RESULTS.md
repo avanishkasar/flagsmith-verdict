@@ -38,13 +38,20 @@ A throwaway flag `verdict_selftest` (experiment #2384) went through create → r
 the exact pre-experiment state) → archive. The prod gate was also tested: preflight on the
 *Production* environment returns `"prod":true`, and writes there need `--allow-prod`.
 
+## Shipped
+After approval, `fsx ship --decision variant --variant three_field --confirm 2367` completed the
+experiment. Flagsmith now reports "three_field rolled out to everyone" (flag weight 100%).
+`fsx cleanup` found the code references, and the skill opened
+[PR #2](https://github.com/avanishkasar/flagsmith-verdict/pull/2), which deletes the 6-field branch and
+the flag check, with the evidence and audit ledger in its body.
+
 ## Token count of the demo run
 | What the agent reads | chars | ≈ tokens |
 |---|---|---|
-| SKILL.md (loaded once) | 6,805 | 1,702 |
-| All 5 fsx outputs (preflight, create, start, status, ship) | 887 | 222 |
-| **Total for the whole job** | **7,692** | **≈ 1,924** |
+| SKILL.md (loaded once) | 7,089 | 1,773 |
+| All 6 fsx outputs (preflight, create, start, status, ship, cleanup) | 1,226 | 307 |
+| **Total for the whole job** | **8,315** | **≈ 2,079** |
 
 The decision step alone: reading raw results + experiment + feature through `flagsmith api` is
 3,008 chars, *and* the agent still has to do the statistics and the SRM check itself.
-`fsx status` returns the decision in 260 chars (**~11× smaller**), with the reasoning already done.
+`fsx status` returns the decision in about 300 chars (**~10× smaller**), with the reasoning already done.
