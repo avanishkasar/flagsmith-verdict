@@ -1,0 +1,21 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - name: Unit + gate tests (offline, fake Flagsmith CLI)
+        run: python -m unittest discover -s tests -v
+      - uses: actions/setup-node@v4
+        if: matrix.os == 'ubuntu-latest'
+        with: { node-version: 22 }
+      - name: Demo app syntax
+        if: matrix.os == 'ubuntu-latest'
+        run: node --check demo-app/server.mjs && node --check demo-app/simulate.mjs

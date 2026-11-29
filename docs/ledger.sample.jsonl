@@ -1,0 +1,5 @@
+{"ts":"2026-11-29T08:09:30Z","action":"create","actor":"avanish","feature":"verdict_selftest","experiment":2384,"metric":2190,"snapshot":".verdict/snapshots/verdict_selftest-1795939768.json","new_flag":true}
+{"ts":"2026-11-29T08:09:34Z","action":"start","actor":"avanish","experiment":2384,"snapshot":".verdict/snapshots/verdict_selftest-1795939773.json"}
+{"ts":"2026-11-29T08:09:37Z","action":"ship","actor":"avanish","experiment":2384,"decision":"variant","variant":"b","snapshot":".verdict/snapshots/verdict_selftest-1795939776.json","rollback":"fsx rollback --confirm verdict_selftest"}
+{"ts":"2026-11-29T08:10:16Z","action":"kill","actor":"avanish","feature":"verdict_selftest","snapshot":".verdict/snapshots/verdict_selftest-1795939814.json","reason":"selftest"}
+{"ts":"2026-11-29T08:10:23Z","action":"rollback","actor":"avanish","feature":"verdict_selftest","restored_from":".verdict/snapshots/verdict_selftest-1795939768.json"}

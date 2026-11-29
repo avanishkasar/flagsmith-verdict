@@ -1,0 +1,12 @@
+{
+  "feature": "signup_form_length",
+  "name": "Signup form: 3 fields vs 6 fields",
+  "hypothesis": "If we cut the signup form from 6 fields to 3, signups per visitor increase, because every extra field adds friction before the user has seen any value.",
+  "event": "signup_completed",
+  "metric_name": "Signup completed",
+  "direction": "up",
+  "traffic": 100,
+  "variants": [
+    { "key": "three_field", "value": "three_field", "weight": 50 }
+  ]
+}

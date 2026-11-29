@@ -1,0 +1,15 @@
+{
+  "name": "verdict-demo-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Signup page A/B tested with Flagsmith Experimentation (3 vs 6 fields).",
+  "scripts": {
+    "start": "node server.mjs",
+    "simulate": "node simulate.mjs --visitors 2000 --concurrency 16"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@flagsmith/nodejs": "^9.5.0"
+  }
+}
