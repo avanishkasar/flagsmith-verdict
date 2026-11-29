@@ -105,7 +105,7 @@ Reply with the `rollback` command it returns.
 git switch -c chore/ship-<feature>
 fsx cleanup
 ```
-→ `{"keep":"three_field","delete_branches":["control"],"refs":{"demo-app/server.mjs":[11,48]}}`
+→ `{"keep":"three_field","delete_branches":["control"],"refs":{"demo-app/server.mjs":[2,11]},"test_refs":{...}}`
 At each ref, delete the losing branch and the flag check, and keep the winner's code inline. Remove
 the `trackEvent` only if no other experiment uses that event. Then:
 ```bash

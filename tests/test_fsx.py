@@ -90,7 +90,7 @@ class FsxHarness(unittest.TestCase):
         }))
 
     def fsx(self, *args: str) -> tuple[int, dict]:
-        env = {**os.environ, "FLAGSMITH_BIN": str(self.bin), "FAKE_LOG": str(self.log),
+        env = {**{k: v for k, v in os.environ.items() if not k.startswith(("FSX_", "FLAGSMITH_"))}, "FLAGSMITH_BIN": str(self.bin), "FAKE_LOG": str(self.log),
                "FAKE_FIXTURE": str(self.fixture), "PATH": f"{self.tmp}{os.pathsep}{os.environ['PATH']}"}
         p = subprocess.run([sys.executable, str(FSX), *args], cwd=self.tmp, env=env,
                            capture_output=True, text=True, timeout=60)

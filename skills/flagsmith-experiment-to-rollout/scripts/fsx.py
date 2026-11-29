@@ -527,15 +527,17 @@ def cmd_cleanup(_: argparse.Namespace) -> None:
                            ":(exclude).verdict", ":(exclude)*.md", ":(exclude)*.json"],
                           capture_output=True, text=True, check=False)
     refs: dict[str, list[int]] = {}
+    test_refs: dict[str, list[int]] = {}
+    test_path = re.compile(r"(^|/)(tests?|__tests__|spec)/|(^|/)test_|[._-](test|spec)\.")
     for line in proc.stdout.splitlines():
         path, _, rest = line.partition(":")
         num = rest.split(":", 1)[0]
         if num.isdigit():
-            refs.setdefault(path, []).append(int(num))
+            (test_refs if test_path.search(path) else refs).setdefault(path, []).append(int(num))
     keep = shipped.get("variant") or shipped.get("decision")
     losers = [k for k in [CONTROL, *st.variants] if k != keep]
     emit({"ok": True, "feature": st.feature, "keep": keep, "delete_branches": losers,
-          "refs": refs, "also": [f"trackEvent('{st.event}') stays only if another test uses it"],
+          "refs": refs, "test_refs": test_refs, "also": [f"trackEvent('{st.event}') stays only if another test uses it"],
           "next": "edit refs, git commit, then: fsx report > pr.md && gh pr create -F pr.md"})
 
 
