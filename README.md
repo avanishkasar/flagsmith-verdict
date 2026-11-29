@@ -6,6 +6,8 @@
 > Flagsmith CLI: design → flag → metric → experiment → instrument → read Bayesian results →
 > decide → human approves → ship the winner → delete the dead code → PR. Every step is reversible.
 
+**▶ Demo video (2:41): https://youtu.be/ftsmeL0UTpo**
+
 Built for **Toggle Wars** (WeMakeDevs × Flagsmith). Entered in:
 **Track 04 Agent Skills** · **Track 02 AI Agents & Feature Flags** · **Track 01 Test Something Real**.
 
@@ -16,7 +18,7 @@ Built for **Toggle Wars** (WeMakeDevs × Flagsmith). Entered in:
 | Real experiment | [`demo-app/`](demo-app): signup form, **3 fields vs 6 fields**, tracked by `signup_completed` |
 | Results | [`docs/RESULTS.md`](docs/RESULTS.md) · audit trail [`docs/ledger.sample.jsonl`](docs/ledger.sample.jsonl) |
 | Cleanup PR the skill opened | [#2: ship `three_field`, remove the flag](https://github.com/avanishkasar/flagsmith-verdict/pull/2) |
-| Demo video | [`video/`](video): scenes, narration script, frame-exact renderer (`build.py`) |
+| Demo video | [youtu.be/ftsmeL0UTpo](https://youtu.be/ftsmeL0UTpo) · sources in [`video/`](video): scenes, narration, frame-exact renderer (`build.py`) |
 
 ## The problem
 

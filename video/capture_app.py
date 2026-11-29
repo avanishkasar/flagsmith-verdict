@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -34,6 +35,12 @@ def block(src: str, start: str) -> str:
 
 
 def render_html() -> dict[str, str]:
+    page_mod = ROOT / "demo-app" / "page.mjs"
+    if page_mod.exists():  # the page markup lives in its own module
+        js = (f"import {{ page }} from {json.dumps(page_mod.as_uri())};"
+              'process.stdout.write(JSON.stringify({control: page("control"), three_field: page("three_field")}));')
+        out = subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True, check=True)
+        return json.loads(out.stdout)
     src = SERVER.read_text("utf-8")
     forms = block(src, "const FORMS")
     page = block(src, "function page(")
@@ -41,7 +48,6 @@ def render_html() -> dict[str, str]:
     js = f"""{forms};\n{helpers}\n{page}\nprocess.stdout.write(JSON.stringify({{
       control: page("control"), three_field: page("three_field") }}));"""
     out = subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True, check=True)
-    import json
     return json.loads(out.stdout)
 
 

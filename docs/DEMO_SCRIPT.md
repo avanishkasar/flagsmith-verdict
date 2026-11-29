@@ -1,33 +1,19 @@
-# Demo video script (aim for 3 to 4 minutes)
+# Demo video
 
-Record with OBS or the Windows Game Bar (Win+G). Use a 1080p screen, a big terminal font, and a dark theme.
+**Watch:** https://youtu.be/ftsmeL0UTpo (2:41)
 
-**0:00 to 0:25, the problem** (face or slide)
-"Agents can flip feature flags. But the hard part of an A/B test is the *decision*: is the result
-real, who signs off, and who deletes the losing code? Verdict is an Agent Skill that takes a coding
-agent through the whole Flagsmith experiment, from hypothesis to shipped winner, with two human
-approval gates and an undo for every change."
+| # | Scene | What it shows |
+|---|---|---|
+| 1 | Intro | The problem: is the result real, who signs off, who deletes the losing code |
+| 2 | The skill | The 8-step workflow with two human approval gates; ≈2.1k tokens per full run |
+| 3 | The experiment | Signup form, 6 fields (control) vs 3 fields (`three_field`) |
+| 4 | Dashboard | Flagsmith results for experiment #2367: 20.4% vs 11.8%, > 99% chance to win, +73.4% lift |
+| 5 | Status | `fsx status --refresh` applies the decision rule: SRM, sample size, chance to win, CI lower bound |
+| 6 | Gates | A wrong approval id and shipping the loser are both refused |
+| 7 | Ship | `fsx ship` completes the experiment; Flagsmith rolls `three_field` out to everyone |
+| 8 | Cleanup | `fsx cleanup` and [PR #2](https://github.com/avanishkasar/flagsmith-verdict/pull/2) remove the losing branch |
+| 9 | Tests | 15 offline tests, CI on Ubuntu and Windows |
+| 10 | Outro | Hypothesis → shipped winner → dead code removed |
 
-**0:25 to 0:50, the skill**
-Open `skills/flagsmith-experiment-to-rollout/SKILL.md`. Show the hard rules and the 8-step checklist.
-Say: "Built on the Flagsmith CLI. Every step prints one line of JSON. The whole job costs about 1.9k tokens."
-
-**0:50 to 1:30, the app and the experiment**
-`npm start` in demo-app, then open localhost:3000 in two browsers (normal and incognito) to show
-6 fields vs 3 fields. Open the Flagsmith dashboard → Experiments → #2367: hypothesis, metric, 50/50 split.
-
-**1:30 to 2:30, the agent run** (Claude Code in the repo)
-Prompt: *"Check experiment signup_form_length and ship it if it has won."*
-Show the agent running `fsx status --refresh`, which prints `SHIP_VARIANT, p_win 0.9998, lift +73% [+33,+114], srm_p 0.32`.
-Show the agent **stopping to ask you**. You answer "yes". It runs
-`fsx ship --decision variant --variant three_field --confirm 2367`.
-Refresh the dashboard to show the experiment completed, then reload the app to show everyone gets 3 fields.
-
-**2:30 to 3:10, safety**
-- Run `fsx start --confirm 1` → `approval mismatch` (refused).
-- Run `FLAGSMITH_ENVIRONMENT=<prod key> fsx preflight` → `"prod":true`.
-- Show `.verdict/ledger.jsonl` and `fsx rollback --confirm signup_form_length`.
-
-**3:10 to 3:40, cleanup + close**
-The agent deletes the 6-field branch, runs `git commit` and `gh pr create` with the ledger in the PR body.
-Close: "Hypothesis to shipped winner to dead code removed, with a human in the loop and an undo button. Verdict."
+Every terminal output and screenshot in the video comes from the live run on Flagsmith Cloud.
+Narration: Kokoro-82M TTS, loudness-normalised to -16 LUFS. Render: `python video/build.py --voice-dir <wavs>`.
