@@ -1,62 +1,62 @@
 [
  {
   "id": "01_intro",
-  "voice": 22.08,
+  "voice": 19.75,
   "lead": 0.6,
-  "scene": 23.68
+  "scene": 21.35
  },
  {
   "id": "02_skill",
-  "voice": 31.91,
+  "voice": 22.04,
   "lead": 0.6,
-  "scene": 33.51
+  "scene": 23.64
  },
  {
   "id": "03_app",
-  "voice": 23.34,
+  "voice": 17.02,
   "lead": 0.6,
-  "scene": 24.94
+  "scene": 18.62
  },
  {
   "id": "04_dashboard",
-  "voice": 23.45,
+  "voice": 15.96,
   "lead": 0.6,
-  "scene": 25.05
+  "scene": 17.56
  },
  {
   "id": "05_status",
-  "voice": 25.9,
+  "voice": 19.8,
   "lead": 0.6,
-  "scene": 27.5
+  "scene": 21.4
  },
  {
   "id": "06_gates",
-  "voice": 23.62,
+  "voice": 17.79,
   "lead": 0.6,
-  "scene": 25.22
+  "scene": 19.39
  },
  {
   "id": "07_ship",
-  "voice": 20.67,
+  "voice": 11.05,
   "lead": 0.6,
-  "scene": 22.27
+  "scene": 12.65
  },
  {
   "id": "08_pr",
-  "voice": 15.44,
+  "voice": 7.79,
   "lead": 0.6,
-  "scene": 17.04
+  "scene": 9.39
  },
  {
   "id": "09_tests",
-  "voice": 15.04,
+  "voice": 8.43,
   "lead": 0.6,
-  "scene": 16.64
+  "scene": 10.03
  },
  {
   "id": "10_outro",
-  "voice": 8.11,
+  "voice": 4.28,
   "lead": 0.6,
-  "scene": 11.21
+  "scene": 7.38
  }
 ]

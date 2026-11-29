@@ -5,12 +5,12 @@ Two deliverables. Touch nothing outside `video/` and `demo-app/server.mjs`.
 ## 1. Video scenes: `video/scenes/*.html`
 
 Build **10 self-contained HTML pages**, one per scene. A headless Chrome (Playwright) opens each
-page at **exactly 1920×1080** and renders it frame by frame for the scene's duration (11–34 s) using a controlled clock: Playwright's fake timers drive `setTimeout`/`requestAnimationFrame`/`Date`, and every CSS/Web Animation is paused and seeked to the frame time. So:
+page at **exactly 1920×1080** and renders it frame by frame for the scene's duration (7–24 s; the whole video must stay under 3 minutes) using a controlled clock: Playwright's fake timers drive `setTimeout`/`requestAnimationFrame`/`Date`, and every CSS/Web Animation is paused and seeked to the frame time. So:
 
 - Drive all motion with CSS animations/transitions, the Web Animations API, `requestAnimationFrame` or timers. Never read wall-clock time any other way (no `performance.now()` loops), or that motion will stutter.
 
 - Fixed 1920×1080 canvas (`html,body{width:1920px;height:1080px;overflow:hidden;margin:0}`). No scrollbars, no responsive breakpoints.
-- Entrance animations start on load and **settle within 2.5 s**. After that, use only subtle, slow
+- Entrance animations start on load and **settle within 2.5 s**. Scenes are short (7–24 s), so stagger any sequential reveals to finish by 70% of the scene's duration. After that, use only subtle, slow
   motion (a gentle Ken-Burns zoom on screenshots, a soft glow). Nothing should loop visibly or flash.
 - No user interaction, no `alert`, and no network calls except these CDNs: Tailwind
   (`https://cdn.tailwindcss.com`), Lucide (`https://unpkg.com/lucide@latest`), Google Fonts (Inter, JetBrains Mono).
@@ -25,16 +25,16 @@ page at **exactly 1920×1080** and renders it frame by frame for the scene's dur
 
 | File | Duration | Content |
 |---|---|---|
-| `01_intro.html` | 24 s | Title "Verdict". Subtitle "From hypothesis to shipped winner, with a human in the loop." Three questions appear one by one: "Is the result real?", "Who signs off?", "Who deletes the losing code?". Small chips: `Track 1 · Test Something Real`, `Track 2 · AI Agents`, `Track 4 · Agent Skills`. |
-| `02_skill.html` | 34 s | "One Agent Skill, built on the Flagsmith CLI". An 8-step horizontal pipeline that lights up left to right: Preflight → Plan → Create → Instrument → **Gate 1: Start** → Status loop → **Gate 2: Ship** → Cleanup + PR. Mark the gates with a lock icon in a contrasting style. Side stat: "1 line of JSON per command · ≈2.1k tokens per full run". |
-| `03_app.html` | 25 s | "The experiment: 6 fields vs 3 fields". Side by side: `../assets/app_six.png` labelled **control: 6 fields** and `../assets/app_three.png` labelled **three_field: 3 fields** (both are tall portrait screenshots; fit them to height, rounded corners, soft shadow). Below them: "Exposure: getExperimentFlag()  ·  Conversion: trackEvent('signup_completed')". |
-| `04_dashboard.html` | 25 s | Screenshot `../assets/fs_analysis.jpg` (1563×784, the Flagsmith results page) on the right ~65%, slow zoom. On the left, three big stat cards counting up: **20.4% vs 11.8%** conversion, **> 99%** chance to win, **+73.4%** lift (95% CI +33% to +114%). Caption: "1,606 simulated visitors · real HTTP through the app". |
-| `05_status.html` | 28 s | Terminal scene (see below) with `../assets/t_status.txt`. Next to it, a 4-row checklist that ticks in sequence: "SRM split healthy (p = 0.32)", "≥ 100 per arm", "Chance to win ≥ 95%", "CI lower bound > 0". Ends with a big badge `SHIP_VARIANT → three_field`. |
-| `06_gates.html` | 25 s | Terminal scene with `../assets/t_gate.txt` (two refused commands, render the `"ok":false` lines in red). Caption cards: "Wrong approval id → refused before any API call" and "Shipping the loser → refused by code · override is logged". |
-| `07_ship.html` | 22 s | Split: left is a terminal scene with `../assets/t_ship.txt`; right is screenshot `../assets/fs_completed.jpg` (Flagsmith now says "three_field rolled out to everyone"). Bottom chips: "snapshot before every write", "fsx rollback", "fsx kill". |
-| `08_pr.html` | 17 s | Terminal mini-scene with `../assets/t_cleanup.txt` at the top, then screenshot `../assets/gh_pr.jpg` (the pull request) sliding in, with `../assets/gh_pr_diff.jpg` peeking behind it. Caption: "Losing branch deleted · evidence + audit ledger in the PR". |
-| `09_tests.html` | 17 s | "Tested and verified". Big numbers: **15** offline tests (fake Flagsmith CLI), **4** CI jobs (Ubuntu + Windows × Python 3.10/3.13), **live** on Flagsmith Cloud, experiment #2367. A list of gate tests with green checks. |
-| `10_outro.html` | 11 s | "Hypothesis → shipped winner → dead code removed." Then "Verdict" and `github.com/avanishkasar/flagsmith-verdict`. |
+| `01_intro.html` | 21 s | Title "Verdict". Subtitle "From hypothesis to shipped winner, with a human in the loop." Three questions appear one by one: "Is the result real?", "Who signs off?", "Who deletes the losing code?". Small chips: `Track 1 · Test Something Real`, `Track 2 · AI Agents`, `Track 4 · Agent Skills`. |
+| `02_skill.html` | 24 s | "One Agent Skill, built on the Flagsmith CLI". An 8-step horizontal pipeline that lights up left to right: Preflight → Plan → Create → Instrument → **Gate 1: Start** → Status loop → **Gate 2: Ship** → Cleanup + PR. Mark the gates with a lock icon in a contrasting style. Side stat: "1 line of JSON per command · ≈2.1k tokens per full run". |
+| `03_app.html` | 19 s | "The experiment: 6 fields vs 3 fields". Side by side: `../assets/app_six.png` labelled **control: 6 fields** and `../assets/app_three.png` labelled **three_field: 3 fields** (both are tall portrait screenshots; fit them to height, rounded corners, soft shadow). Below them: "Exposure: getExperimentFlag()  ·  Conversion: trackEvent('signup_completed')". |
+| `04_dashboard.html` | 18 s | Screenshot `../assets/fs_analysis.jpg` (1563×784, the Flagsmith results page) on the right ~65%, slow zoom. On the left, three big stat cards counting up: **20.4% vs 11.8%** conversion, **> 99%** chance to win, **+73.4%** lift (95% CI +33% to +114%). Caption: "1,606 simulated visitors · real HTTP through the app". |
+| `05_status.html` | 21 s | Terminal scene (see below) with `../assets/t_status.txt`. Next to it, a 4-row checklist that ticks in sequence: "SRM split healthy (p = 0.32)", "≥ 100 per arm", "Chance to win ≥ 95%", "CI lower bound > 0". Ends with a big badge `SHIP_VARIANT → three_field`. |
+| `06_gates.html` | 19 s | Terminal scene with `../assets/t_gate.txt` (two refused commands, render the `"ok":false` lines in red). Caption cards: "Wrong approval id → refused before any API call" and "Shipping the loser → refused by code · override is logged". |
+| `07_ship.html` | 13 s | Split: left is a terminal scene with `../assets/t_ship.txt`; right is screenshot `../assets/fs_completed.jpg` (Flagsmith now says "three_field rolled out to everyone"). Bottom chips: "snapshot before every write", "fsx rollback", "fsx kill". |
+| `08_pr.html` | 9 s | Terminal mini-scene with `../assets/t_cleanup.txt` at the top, then screenshot `../assets/gh_pr.jpg` (the pull request) sliding in, with `../assets/gh_pr_diff.jpg` peeking behind it. Caption: "Losing branch deleted · evidence + audit ledger in the PR". |
+| `09_tests.html` | 10 s | "Tested and verified". Big numbers: **15** offline tests (fake Flagsmith CLI), **4** CI jobs (Ubuntu + Windows × Python 3.10/3.13), **live** on Flagsmith Cloud, experiment #2367. A list of gate tests with green checks. |
+| `10_outro.html` | 7 s | "Hypothesis → shipped winner → dead code removed." Then "Verdict" and `github.com/avanishkasar/flagsmith-verdict`. |
 
 ### Terminal scene (shared component: `video/scenes/terminal.js`)
 Export a function `renderTerminal(el, text, opts)` that renders a macOS-style dark terminal window
